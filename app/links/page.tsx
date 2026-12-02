@@ -42,6 +42,13 @@ const LINKS: VaultLink[] = [
     badge: "Flagship",
   },
   {
+    href: "https://referralhub-eight.vercel.app/",
+    icon: "🎴",
+    title: "Rippin Degenerates",
+    sub: "Daily deals, free packs & codes — Pokémon TCG & more",
+    badge: "Daily deals",
+  },
+  {
     href: "https://thebasemintvault.gumroad.com/l/basemint-vault-buy-sheet-12",
     icon: "💰",
     title: "Weekly Buy Sheet",

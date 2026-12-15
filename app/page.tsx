@@ -84,11 +84,11 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="dotgrid pointer-events-none absolute inset-0" aria-hidden="true" />
         
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-32 text-center">
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 text-center">
           <p className="rise-in eyebrow">
-            Typo Arbitrage · Est. for Card Hunters
+            ✦ Typo arbitrage for card hunters
           </p>
-          <h1 className="rise-in rise-in-1 mt-8 text-5xl sm:text-8xl leading-[1.04]">
+          <h1 className="rise-in rise-in-1 mt-7 text-5xl sm:text-7xl lg:text-8xl leading-[0.98]">
             Sellers can't spell.
             <br />
             <span className="gold-text">You profit.</span>
@@ -115,7 +115,7 @@ export default function Home() {
             </a>
           </div>
           <div className="hairline mx-auto mt-12 max-w-md" aria-hidden="true" />
-          <p className="mt-5 text-[11px] uppercase tracking-[0.25em] text-zinc-500">
+          <p className="mt-5 text-xs font-semibold text-zinc-400">
             {!data
               ? 'Loading live market prices…'
               : data.demo

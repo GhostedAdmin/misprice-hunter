@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Inter, Syne } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif", display: "swap", style: ["normal", "italic"] });
+const syne = Syne({ subsets: ["latin"], variable: "--font-syne", display: "swap", weight: ["700", "800"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://misprice-hunter.vercel.app'),
@@ -67,7 +67,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="flex items-center min-h-[40px] px-3 text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-400 transition-colors hover:text-[#e3c98a]"
+      className="flex items-center min-h-[40px] rounded-full px-3.5 text-sm font-bold text-zinc-300 transition-all hover:bg-gradient-to-r hover:from-violet-600/30 hover:to-pink-600/30 hover:text-white"
     >
       {children}
     </Link>
@@ -76,7 +76,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`h-full ${inter.variable} ${serif.variable}`}>
+    <html lang="en" className={`h-full ${inter.variable} ${syne.variable}`}>
       <body className="min-h-full flex flex-col">
       <script
         type="application/ld+json"
@@ -92,11 +92,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }),
         }}
       />
-        <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0a0a0a]/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-white/10 bg-[#06060b]/75 backdrop-blur-xl">
           <div className="mx-auto max-w-6xl px-4 py-2 sm:py-0 sm:h-16 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="flex items-center gap-2 shrink-0">
-              <span className="font-display text-lg sm:text-xl tracking-[0.28em] text-[#f5f0e8]">
-                MISPRICE <span className="text-[#c9a962]">HUNTER</span>
+              <span className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-pink-500 to-amber-400 text-white text-lg font-black shadow-[0_8px_24px_rgba(236,72,153,0.45)]">⌖</span>
+                <span className="font-display text-base sm:text-lg tracking-tight">MISPRICE<span className="gold-text">HUNTER</span></span>
               </span>
             </Link>
             <nav className="flex items-center gap-0.5 sm:gap-6">

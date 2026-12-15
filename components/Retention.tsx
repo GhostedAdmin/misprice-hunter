@@ -199,23 +199,6 @@ export function EndingSoon() {
 }
 
 export function EmailAlerts() {
-  const [email, setEmail] = useState('');
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'fallback'>('idle');
-  const submit = async () => {
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
-    setState('sending');
-    try {
-      const res = await fetch('/api/alerts', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
-      });
-      const data = await res.json().catch(() => ({}));
-      setState(data.ok ? 'done' : 'fallback');
-    } catch {
-      setState('fallback');
-    }
-  };
   return (
     <section className="panel relative mt-12 overflow-hidden rounded-3xl p-7 text-center sm:p-10">
       <div className="pointer-events-none absolute -right-16 -top-20 h-52 w-52 rounded-full bg-violet-600/30 blur-3xl" aria-hidden="true" />
@@ -225,36 +208,21 @@ export function EmailAlerts() {
           Tomorrow's steals, <span className="gold-text">in your inbox.</span>
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-zinc-400">
-          One short email a day: the best typo finds, ending-soon snipes, and free-pack
-          codes. No spam, unsubscribe anytime.
+          Follow Basemint Vault on Gumroad and the best typo finds, ending-soon
+          snipes, and free-pack codes land in your email. One tap, no spam,
+          unsubscribe anytime.
         </p>
-        {state === 'done' ? (
-          <p className="mt-6 text-lg font-extrabold text-lime-300">✓ You're in. First steals land tomorrow morning.</p>
-        ) : state === 'fallback' ? (
-          <p className="mt-6 text-[15px] text-zinc-300">
-            Almost — tap to confirm by email:{' '}
-            <a
-              className="font-extrabold text-cyan-300 underline"
-              href={`mailto:deuceguttah@gmail.com?subject=${encodeURIComponent('Misprice Hunter daily alerts')}&body=${encodeURIComponent(`Sign me up for daily steal alerts: ${email}`)}`}
-            >
-              confirm signup →
-            </a>
-          </p>
-        ) : (
-          <div className="mx-auto mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && submit()}
-              placeholder="you@email.com"
-              className="flex-1 rounded-full border border-white/15 bg-black/50 px-5 py-3.5 text-[15px] text-white placeholder:text-zinc-500 focus:border-pink-500/70 focus:outline-none"
-            />
-            <button onClick={submit} disabled={state === 'sending'} className="btn-primary justify-center">
-              {state === 'sending' ? 'Joining…' : 'Get alerts'}
-            </button>
-          </div>
-        )}
+        <a
+          href="https://thebasemintvault.gumroad.com/follow"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn-primary mt-7 inline-flex"
+        >
+          📬 Get daily steal alerts →
+        </a>
+        <p className="mt-4 text-xs font-semibold text-zinc-500">
+          Free forever · powered by Gumroad
+        </p>
       </div>
     </section>
   );

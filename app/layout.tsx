@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     'Charzard',
     'mispriced Pokémon cards',
   ],
+  manifest: '/manifest.json',
   alternates: {
     canonical: '/',
   },
@@ -111,6 +112,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </header>
 
         <main className="flex-1">{children}</main>
+        <script dangerouslySetInnerHTML={{ __html: "if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}" }} />
 
         <footer className="border-t border-white/[0.06] mt-16 bg-black/30">
           <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-zinc-500 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">

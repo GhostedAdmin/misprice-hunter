@@ -8,6 +8,7 @@ import CardSearch from '@/components/CardSearch';
 import TypoFinds from '@/components/TypoFinds';
 import TypoGenerator from '@/components/TypoGenerator';
 import HallOfFame from '@/components/HallOfFame';
+import { DailySteal, EndingSoon, EmailAlerts, Watchlist } from '@/components/Retention';
 import type { Deal } from '@/lib/deals';
 
 type Filter = 'all' | 'pokemon' | 'sports';
@@ -184,6 +185,9 @@ export default function Home() {
         )}
 
         {/* PRE-HUNTED TYPO FINDS — refreshed every 8 hours by the typo hunter */}
+        {!query.trim() && <DailySteal />}
+        {!query.trim() && <EndingSoon />}
+        {!query.trim() && data && <Watchlist deals={data.deals} />}
         {!query.trim() && <TypoFinds />}
 
         {/* STEAL HALL OF FAME — biggest weekly discount */}
@@ -217,6 +221,8 @@ export default function Home() {
             ))}
           </div>
         )}
+
+        <EmailAlerts />
 
         {/* TYPO GENERATOR — hunt any card name */}
         <TypoGenerator />

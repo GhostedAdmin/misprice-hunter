@@ -2,6 +2,7 @@
 
 import HuntButtons from '@/components/HuntButtons';
 import FlipCalculator from '@/components/FlipCalculator';
+import { WatchButton } from '@/components/Retention';
 import type { Deal } from '@/lib/deals';
 
 function money(v: number | null): string {
@@ -41,6 +42,7 @@ export default function DealCard({ deal }: { deal: Deal }) {
         >
           {deal.live ? 'LIVE' : 'SAMPLE'}
         </span>
+        <WatchButton id={deal.id} title={deal.title} price={deal.rawPrice ?? deal.gradedPrice} />
       </div>
 
       <div className="p-4 flex flex-col gap-2 flex-1">

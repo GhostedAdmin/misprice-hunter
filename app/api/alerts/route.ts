@@ -27,7 +27,12 @@ export async function POST(req: Request) {
 
   const res = await fetch('https://formsubmit.co/ajax/deuceguttah@gmail.com', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+      Origin: 'https://misprice-hunter.vercel.app',
+      Referer: 'https://misprice-hunter.vercel.app/',
+    },
     body: JSON.stringify({
       _subject: `New Misprice Hunter daily-alerts signup: ${email}`,
       email,

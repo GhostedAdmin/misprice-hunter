@@ -32,8 +32,7 @@ export default function CrownCardsBanner() {
   };
 
   return (
-    <div className="panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
-      <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
+    <div className="panel relative overflow-hidden p-7 sm:p-10">
       <div className="relative flex flex-wrap items-center justify-between gap-5">
         <div className="min-w-0 flex-1 basis-64">
           <span className="inline-block rounded-md border border-amber-400/40 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300">

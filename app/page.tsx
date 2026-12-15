@@ -83,12 +83,12 @@ export default function Home() {
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="dotgrid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 text-center">
-          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/[0.07] px-4 py-1.5 text-[11px] font-extrabold tracking-[0.22em] text-amber-300 uppercase backdrop-blur">
-            ✦ Typo arbitrage for card hunters
+        
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:py-32 text-center">
+          <p className="rise-in eyebrow">
+            Typo Arbitrage · Est. for Card Hunters
           </p>
-          <h1 className="rise-in rise-in-1 mt-6 text-5xl sm:text-7xl font-bold leading-[0.98] tracking-tight">
+          <h1 className="rise-in rise-in-1 mt-8 text-5xl sm:text-8xl leading-[1.04]">
             Sellers can't spell.
             <br />
             <span className="gold-text">You profit.</span>
@@ -114,7 +114,8 @@ export default function Home() {
               How it works
             </a>
           </div>
-          <p className="mt-4 text-xs text-zinc-600">
+          <div className="hairline mx-auto mt-12 max-w-md" aria-hidden="true" />
+          <p className="mt-5 text-[11px] uppercase tracking-[0.25em] text-zinc-500">
             {!data
               ? 'Loading live market prices…'
               : data.demo

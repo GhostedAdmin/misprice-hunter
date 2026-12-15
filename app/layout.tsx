@@ -100,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="flex items-center gap-0.5 sm:gap-6">
               <NavLink href="/">Deals</NavLink>
+              <NavLink href="/local-deals">Local deals</NavLink>
               <NavLink href="/how-it-works">How it works</NavLink>
               <NavLink href="/word-list">Word list</NavLink>
               <NavLink href="/guides">Guides</NavLink>

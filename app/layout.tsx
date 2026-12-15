@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://misprice-hunter.vercel.app'),
@@ -63,7 +67,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="flex items-center min-h-[44px] px-3 text-sm font-medium text-zinc-400 hover:text-amber-400 transition-colors"
+      className="flex items-center min-h-[40px] rounded-full px-3.5 text-sm font-semibold text-zinc-400 transition-colors hover:bg-white/5 hover:text-amber-300"
     >
       {children}
     </Link>
@@ -72,7 +76,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full">
+    <html lang="en" className={`h-full ${inter.variable} ${grotesk.variable}`}>
       <body className="min-h-full flex flex-col">
       <script
         type="application/ld+json"
@@ -88,14 +92,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           }),
         }}
       />
-        <header className="border-b border-zinc-800 bg-[#0b0b0d] sticky top-0 z-40">
+        <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-[#070709]/80 backdrop-blur-xl">
           <div className="mx-auto max-w-6xl px-4 py-2 sm:py-0 sm:h-16 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="flex items-center gap-2 shrink-0">
-              <span className="flex h-9 w-9 items-center justify-center rounded-md bg-amber-400 text-black text-lg font-black">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-b from-[#ffdf6b] to-[#f5c518] text-black text-lg font-black shadow-[0_6px_20px_rgba(245,197,24,0.35)]">
                 ⌖
               </span>
-              <span className="font-extrabold tracking-tight text-base sm:text-lg">
-                MISPRICE<span className="text-amber-400">HUNTER</span>
+              <span className="font-display font-bold tracking-tight text-base sm:text-lg">
+                MISPRICE<span className="gold-text">HUNTER</span>
               </span>
             </Link>
             <nav className="flex items-center gap-0.5 sm:gap-6">
@@ -110,7 +114,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <main className="flex-1">{children}</main>
 
-        <footer className="border-t border-zinc-800 mt-16">
+        <footer className="border-t border-white/[0.06] mt-16 bg-black/30">
           <div className="mx-auto max-w-6xl px-4 py-8 text-sm text-zinc-500 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
             <p>
               Misprice Hunter is an independent tool. Not affiliated with or endorsed by eBay Inc.

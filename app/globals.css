@@ -1,20 +1,128 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
+}
+
 :root {
   color-scheme: dark;
+  --gold: #f5c518;
+  --gold-2: #ffdf6b;
+  --ink: #070709;
+  --panel: #101013;
+  --line: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #0b0b0d;
+  background:
+    radial-gradient(900px 480px at 85% -10%, rgba(245, 197, 24, 0.09), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(124, 58, 237, 0.07), transparent 60%),
+    var(--ink);
+  background-attachment: fixed;
   color: #f4f4f5;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* dotted "evidence board" texture for the hero — pure radial dots, not a gradient wash */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #0b0b0d; }
+::-webkit-scrollbar-thumb {
+  background: #2a2a30;
+  border-radius: 8px;
+  border: 2px solid #0b0b0d;
+}
+::-webkit-scrollbar-thumb:hover { background: #3d3d45; }
+
+/* dotted "evidence board" texture for the hero */
 .dotgrid {
-  background-image: radial-gradient(#232328 1px, transparent 1px);
-  background-size: 22px 22px;
+  background-image: radial-gradient(rgba(255,255,255,0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 90% 100% at 50% 0%, black 55%, transparent 100%);
+}
+
+.gold-text {
+  background: linear-gradient(100deg, #fff3c4 0%, var(--gold) 45%, #d99a06 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.7rem;
+  font-weight: 800;
+  color: #111;
+  background: linear-gradient(180deg, var(--gold-2), var(--gold));
+  box-shadow: 0 8px 28px rgba(245, 197, 24, 0.28), inset 0 1px 0 rgba(255,255,255,0.55);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 34px rgba(245, 197, 24, 0.38), inset 0 1px 0 rgba(255,255,255,0.55);
+}
+.btn-primary:active:not(:disabled) { transform: translateY(0); }
+.btn-primary:disabled { opacity: 0.55; }
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.7rem;
+  font-weight: 700;
+  color: #e4e4e7;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+.btn-ghost:hover {
+  border-color: rgba(245, 197, 24, 0.55);
+  color: var(--gold-2);
+  transform: translateY(-1px);
+}
+
+.panel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.012));
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+/* lift every card-like article on hover */
+article {
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+article:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(245,197,24,0.12);
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(245, 197, 24, 0.7);
+  outline-offset: 2px;
 }
 
 .ticker {
@@ -27,3 +135,11 @@ body {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in { animation: rise-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-in-1 { animation-delay: 0.08s; }
+.rise-in-2 { animation-delay: 0.16s; }

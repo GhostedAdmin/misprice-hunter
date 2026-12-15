@@ -19,7 +19,7 @@ export default function DealCard({ deal }: { deal: Deal }) {
       ? `${money(deal.lowPrice)}–${money(deal.highPrice)}`
       : null;
   return (
-    <article className="rounded-xl border border-zinc-800 bg-[#141417] overflow-hidden flex flex-col hover:border-amber-400/60 transition-colors">
+    <article className="rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.035] to-white/[0.012] overflow-hidden flex flex-col hover:border-amber-400/60 transition-colors">
       <div className="relative aspect-[4/3] bg-zinc-900">
         {deal.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element

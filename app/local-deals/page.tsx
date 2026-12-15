@@ -106,7 +106,7 @@ export default function LocalDealsPage() {
         pre-filtered and ready to snipe.
       </p>
 
-      <div className="mt-8 rounded-2xl border border-zinc-800 bg-[#121214] p-5 sm:p-6">
+      <div className="mt-8 panel rounded-3xl p-5 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="mb-1.5 block text-xs font-extrabold uppercase tracking-[0.15em] text-zinc-500">
@@ -203,7 +203,7 @@ export default function LocalDealsPage() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="group rounded-2xl border border-zinc-800 bg-[#121214] p-5 transition-colors hover:border-amber-400/60"
+              className="group panel rounded-3xl p-5 transition-colors hover:border-amber-400/60"
             >
               <span className="text-lg font-extrabold text-white group-hover:text-amber-300">
                 {link.name} →
@@ -222,7 +222,7 @@ export default function LocalDealsPage() {
         </p>
       )}
 
-      <div className="mt-8 rounded-2xl border border-zinc-800 bg-[#121214] p-5 text-sm leading-relaxed text-zinc-400">
+      <div className="mt-8 panel rounded-3xl p-5 text-sm leading-relaxed text-zinc-400">
         <p className="font-bold text-zinc-200">How to hunt local like a pro</p>
         <ul className="mt-2 list-disc space-y-1.5 pl-5">
           <li>Search vague terms — “cards”, “collection”, “binder” — casual sellers don't write good titles.</li>

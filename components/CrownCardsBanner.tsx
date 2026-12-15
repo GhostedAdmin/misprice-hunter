@@ -32,8 +32,9 @@ export default function CrownCardsBanner() {
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-amber-400/50 bg-[#121214] p-6 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-5">
+    <div className="panel relative overflow-hidden rounded-3xl p-6 sm:p-8">
+      <div className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-amber-400/15 blur-3xl" aria-hidden="true" />
+      <div className="relative flex flex-wrap items-center justify-between gap-5">
         <div className="min-w-0 flex-1 basis-64">
           <span className="inline-block rounded-md border border-amber-400/40 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-amber-300">
             🎴 Partner · Basemint Vault
@@ -57,7 +58,7 @@ export default function CrownCardsBanner() {
         <div className="flex shrink-0 flex-col items-center gap-2">
           <button
             onClick={() => copyCode()}
-            className="rounded-[10px] bg-amber-400 px-8 py-3.5 text-[17px] font-extrabold text-black transition-colors hover:bg-amber-300"
+            className="btn-primary text-[17px]"
           >
             {copied === CODE ? 'Code copied ✓' : 'Copy my free-packs code'}
           </button>
@@ -66,7 +67,7 @@ export default function CrownCardsBanner() {
           </p>
         </div>
       </div>
-      <div className="mt-6 border-t border-zinc-800 pt-5">
+      <div className="relative mt-6 border-t border-white/[0.07] pt-5">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-zinc-500">
           More free-pack codes — tap to copy
         </p>

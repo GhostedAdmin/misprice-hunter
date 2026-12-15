@@ -81,17 +81,19 @@ export default function Home() {
   return (
     <div>
       {/* HERO */}
-      <section className="dotgrid border-b border-zinc-800">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:py-20 text-center">
-          <p className="inline-block rounded-full border border-amber-400/40 bg-amber-400/10 px-4 py-1 text-xs font-bold tracking-widest text-amber-300 uppercase">
-            Typo arbitrage for card hunters
+      <section className="relative overflow-hidden border-b border-white/[0.06]">
+        <div className="dotgrid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
+        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 text-center">
+          <p className="rise-in inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/[0.07] px-4 py-1.5 text-[11px] font-extrabold tracking-[0.22em] text-amber-300 uppercase backdrop-blur">
+            ✦ Typo arbitrage for card hunters
           </p>
-          <h1 className="mt-5 text-4xl sm:text-6xl font-black tracking-tight">
+          <h1 className="rise-in rise-in-1 mt-6 text-5xl sm:text-7xl font-bold leading-[0.98] tracking-tight">
             Sellers can't spell.
             <br />
-            <span className="text-amber-400">You profit.</span>
+            <span className="gold-text">You profit.</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-zinc-400 text-base sm:text-lg">
+          <p className="rise-in rise-in-2 mx-auto mt-6 max-w-2xl text-zinc-400 text-base sm:text-lg leading-relaxed">
             Misspelled listings get fewer eyeballs — and lower final bids. Misprice Hunter
             tracks {totalCount || '24'} iconic cards with live market prices — TCGplayer for
             Pokémon, CardSight AI for sports — so you know what the correctly-spelled card
@@ -101,13 +103,13 @@ export default function Home() {
             <button
               onClick={onRefresh}
               disabled={refreshing}
-              className="rounded-lg bg-amber-400 px-6 py-3 font-bold text-black hover:bg-amber-300 disabled:opacity-50 transition-colors"
+              className="btn-primary"
             >
               {refreshing ? 'Scanning…' : '↻ Refresh prices'}
             </button>
             <a
               href="/how-it-works"
-              className="rounded-lg border border-zinc-700 px-6 py-3 font-semibold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+              className="btn-ghost"
             >
               How it works
             </a>

@@ -49,7 +49,7 @@ const LINKS: VaultLink[] = [
     badge: "Daily deals",
   },
   {
-    href: "https://thebasemintvault.gumroad.com/l/basemint-vault-buy-sheet-15",
+    href: "https://thebasemintvault.gumroad.com/l/basemint-vault-buy-sheet-16",
     icon: "💰",
     title: "Weekly Buy Sheet",
     sub: "Buy / Hold / Skip verdicts with real flip math — $19",

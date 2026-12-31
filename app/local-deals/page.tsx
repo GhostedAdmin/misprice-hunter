@@ -93,7 +93,7 @@ export default function LocalDealsPage() {
   }
 
   const inputCls =
-    'w-full rounded-lg border border-zinc-800 bg-[#141417] px-3.5 py-2.5 text-[15px] text-zinc-100 placeholder:text-zinc-600 focus:border-amber-400/60 focus:outline-none';
+    'w-full rounded-full border border-white/15 bg-black/40 px-4 py-3 text-[15px] text-zinc-100 placeholder:text-zinc-600 focus:border-orange-400/70 focus:outline-none';
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-10">
@@ -139,7 +139,7 @@ export default function LocalDealsPage() {
               step={5}
               value={radius}
               onChange={(e) => setRadius(Number(e.target.value))}
-              className="w-full accent-amber-400"
+              className="mh-range mt-2.5"
             />
             <span className="mt-1 flex justify-between text-[11px] text-zinc-600">
               <span>5 mi</span>
@@ -170,6 +170,12 @@ export default function LocalDealsPage() {
               placeholder="$100"
               className={inputCls}
             />
+            <span className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-1">
+              {[50,100,250,500].map((p) => (
+                <button key={p} type="button" onClick={() => setMaxPrice(String(p))}
+                  className={`pill nav-pill !min-h-[32px] !px-3 !py-1 !text-xs ${maxPrice === String(p) ? 'pill-active' : ''}`}>${p}</button>
+              ))}
+            </span>
           </label>
         </div>
 
@@ -182,11 +188,7 @@ export default function LocalDealsPage() {
               <button
                 key={c.id}
                 onClick={() => setCategory(c.id)}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  category === c.id
-                    ? 'bg-amber-400 text-black'
-                    : 'border border-zinc-800 text-zinc-300 hover:border-amber-400/50 hover:text-amber-300'
-                }`}
+                className={`pill nav-pill ${category === c.id ? 'pill-active' : ''}`}
               >
                 {c.label}
               </button>

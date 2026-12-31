@@ -77,7 +77,7 @@ function NavLink({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link
       href={href}
-      className="flex items-center min-h-[40px] rounded-full px-3.5 text-sm font-bold text-zinc-300 transition-all hover:bg-gradient-to-r hover:from-violet-600/30 hover:to-pink-600/30 hover:text-white"
+      className="pill nav-pill !min-h-[38px] !px-2 !py-2 !text-[12.5px] sm:!px-3.5 sm:!text-sm"
     >
       {children}
     </Link>
@@ -103,7 +103,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         }}
       />
         <header className="sticky top-0 z-40 border-b border-white/10 bg-[#06060b]/75 backdrop-blur-xl">
-          <div className="mx-auto max-w-6xl px-4 py-2 sm:py-0 sm:h-16 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mx-auto max-w-6xl px-4 pt-2.5 pb-1 sm:py-0 sm:h-16 flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="flex items-center gap-2 shrink-0">
               <span className="flex items-center gap-2.5">
                 <Image
@@ -114,10 +114,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   priority
                   className="h-9 w-9 shrink-0 drop-shadow-[0_4px_14px_rgba(249,115,22,0.45)]"
                 />
-                <span className="font-display text-base sm:text-lg tracking-tight text-white">MISPRICE<span className="text-orange-500">HUNTER</span></span>
+                <span className="font-display whitespace-nowrap text-[15px] sm:text-lg tracking-tight text-white">MISPRICE<span className="text-orange-500">HUNTER</span></span>
               </span>
             </Link>
-            <nav className="flex items-center gap-0.5 sm:gap-6">
+            <nav aria-label="Primary" className="grid grid-cols-3 gap-1.5 pb-2 sm:flex sm:items-center sm:gap-2 sm:pb-0">
               <NavLink href="/">Deals</NavLink>
               <NavLink href="/watchlist">🎯 Watchlist</NavLink>
               <NavLink href="/local-deals">Local deals</NavLink>

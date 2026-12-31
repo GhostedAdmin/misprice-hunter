@@ -15,7 +15,7 @@ function EntryHunt({ entry }: { entry: MisspellingEntry }) {
         <select
           value={selected}
           onChange={(e) => setSelected(e.target.value)}
-          className="rounded-lg border border-zinc-700 bg-[#0b0b0d] px-2.5 py-1.5 font-mono text-sm text-amber-300"
+          className="rounded-full border border-white/15 bg-black/40 px-3.5 py-2 max-w-full font-mono text-sm text-amber-300"
         >
           {entry.misspellings.map((m) => (
             <option key={m} value={m}>
@@ -48,7 +48,7 @@ export default function WordList() {
   const total = MISSPELLINGS.reduce((n, e) => n + e.misspellings.length, 0);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-14">
+    <div className="mx-auto max-w-4xl px-4 py-8 sm:py-14">
       <p className="text-xs font-bold tracking-widest text-amber-400 uppercase">The dictionary</p>
       <h1 className="mt-3 text-4xl sm:text-5xl font-black tracking-tight">Misspelled card search terms</h1>
       <p className="mt-4 text-zinc-400 text-lg">
@@ -57,14 +57,12 @@ export default function WordList() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3 items-center">
-        <div className="flex rounded-lg border border-zinc-800 overflow-hidden">
+        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
           {(['all', 'pokemon', 'sports'] as Filter[]).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`px-4 py-2 text-sm font-semibold capitalize transition-colors ${
-                filter === f ? 'bg-amber-400 text-black' : 'text-zinc-400 hover:text-white'
-              }`}
+              className={`pill nav-pill capitalize ${filter === f ? 'pill-active' : ''}`}
             >
               {f === 'all' ? 'All' : f}
             </button>
@@ -74,13 +72,13 @@ export default function WordList() {
           value={q}
           onChange={(e) => setQ(e.target.value)}
           placeholder="Search terms or typos…"
-          className="flex-1 min-w-[200px] rounded-lg border border-zinc-800 bg-[#141417] px-4 py-2 text-sm"
+          className="min-w-0 flex-1 basis-full sm:basis-auto rounded-full border border-white/15 bg-black/40 px-4 py-2.5 text-sm"
         />
       </div>
 
       <div className="mt-6 space-y-3">
         {entries.map((e) => (
-          <div key={e.term} className="rounded-xl border border-zinc-800 bg-[#141417] p-5">
+          <div key={e.term} className="card-clean p-5">
             <div className="flex items-center gap-3 flex-wrap">
               <h2 className="font-bold text-lg">{e.term}</h2>
               <span

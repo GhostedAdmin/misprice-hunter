@@ -56,7 +56,7 @@ export default function TypoGenerator() {
   };
 
   return (
-    <section className="mt-10 rounded-xl border border-zinc-800 bg-[#141417] p-6">
+    <section className="mt-10 card-clean p-6">
       <h2 className="text-lg font-bold">
         ✏️ Typo generator — <span className="text-amber-400">hunt any card</span>
       </h2>
@@ -70,11 +70,11 @@ export default function TypoGenerator() {
           onChange={(e) => setName(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && go()}
           placeholder="e.g. Anthony Edwards"
-          className="flex-1 rounded-lg border border-zinc-700 bg-[#0b0b0d] px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-400/60 focus:outline-none"
+          className="flex-1 rounded-full border border-white/15 bg-black/40 px-4 py-3 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-amber-400/60 focus:outline-none"
         />
         <button
           onClick={go}
-          className="rounded-lg bg-amber-400 px-5 py-2.5 text-sm font-bold text-black hover:bg-amber-300 transition-colors"
+          className="rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-5 py-3 text-sm font-bold text-black hover:brightness-110 transition-colors"
         >
           Mangle it
         </button>

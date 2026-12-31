@@ -84,7 +84,7 @@ export default function CardSearch({
         placeholder="Search any card — try “Charizard”, “Mahomes”, “Mickey Mantle”…"
         aria-label="Search any card"
         autoComplete="off"
-        className="w-full rounded-xl border border-zinc-800 bg-[#141417] py-3 pl-11 pr-11 text-[15px] text-zinc-100 placeholder:text-zinc-600 focus:border-amber-400/60 focus:outline-none"
+        className="w-full rounded-full border border-white/15 bg-black/40 py-3.5 pl-11 pr-11 text-[15px] text-zinc-100 placeholder:text-zinc-600 focus:border-amber-400/60 focus:outline-none"
       />
       {query && (
         <button

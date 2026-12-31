@@ -24,7 +24,7 @@ const WKEY = 'mh-watches-v1';
 const HKEY = 'mh-watch-hits-v1';
 const PKEY = 'mh-checkout-profile-v1';
 const inputCls =
-  'w-full rounded-xl border border-white/15 bg-black/40 px-3.5 py-2.5 text-sm font-semibold text-white placeholder:text-zinc-500 outline-none focus:border-pink-400/60';
+  'w-full rounded-full border border-white/15 bg-black/40 px-4 py-3 text-sm font-semibold text-white placeholder:text-zinc-500 outline-none focus:border-orange-400/70';
 
 function load<T>(key: string, fallback: T): T {
   try { return JSON.parse(localStorage.getItem(key) ?? '') as T; } catch { return fallback; }
@@ -187,9 +187,9 @@ export default function WatchlistPage() {
   const saveProfile = (p: Profile) => { setProfile(p); localStorage.setItem(PKEY, JSON.stringify(p)); };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
       <p className="eyebrow">🎯 Watchlist + checkout assist</p>
-      <h1 className="mt-5 text-4xl sm:text-6xl leading-[1.02]">
+      <h1 className="mt-5 text-[34px] sm:text-6xl leading-[1.05]">
         Tell it what you want.<br /><span className="gold-text">It pings you at your price.</span>
       </h1>
       <p className="mt-4 max-w-2xl text-zinc-400 leading-relaxed">
@@ -202,14 +202,30 @@ export default function WatchlistPage() {
       {/* ADD WATCH */}
       <section className="panel mt-10 rounded-3xl p-6">
         <h2 className="text-xl font-extrabold">➕ Add a watch</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-[2fr_1fr_1fr]">
+        <div className="mt-4 grid gap-3 sm:grid-cols-[2fr_1fr]">
           <input className={inputCls} placeholder="What are you looking for? e.g. Charizard Base Set PSA 10" value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addWatch()} />
           <input className={inputCls} placeholder="Max price $" type="number" min="1" value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addWatch()} />
-          <select className={inputCls} value={source} onChange={(e) => setSource(e.target.value as WatchSource)}>
-            <option value="both">eBay + Retail</option>
-            <option value="ebay">eBay only</option>
-            <option value="retail">Retail only</option>
-          </select>
+        </div>
+        <div className="mt-4 flex items-center gap-3 sm:gap-4">
+          <label htmlFor="watch-max" className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-zinc-400">Your price</label>
+          <input id="watch-max" type="range" min={5} max={1000} step={5}
+            value={Math.min(1000, Math.max(5, Number(maxPrice) || 100))}
+            onChange={(e) => setMaxPrice(e.target.value)} className="mh-range min-w-0 flex-1" />
+          <span className="pill pill-active nav-pill !min-h-[34px] !px-3 !py-1 !text-xs">
+            {Number(maxPrice) > 0 ? `≤ $${Number(maxPrice).toLocaleString()}` : 'Slide me'}
+          </span>
+        </div>
+        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Quick max prices">
+          {[25,50,100,250,500,1000].map((p) => (
+            <button key={p} type="button" onClick={() => setMaxPrice(String(p))}
+              className={`pill nav-pill !min-h-[36px] ${Number(maxPrice) === p ? 'pill-active' : ''}`}>${p}</button>
+          ))}
+        </div>
+        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Source">
+          {([['both','🎯 eBay + Retail'],['ebay','🛒 eBay only'],['retail','🏬 Retail only']] as [WatchSource,string][]).map(([v,label]) => (
+            <button key={v} type="button" role="tab" aria-selected={source === v} onClick={() => setSource(v)}
+              className={`pill nav-pill ${source === v ? 'pill-active' : ''}`}>{label}</button>
+          ))}
         </div>
         <input className={`${inputCls} mt-3`} placeholder="Exclude words (optional, comma separated) e.g. proxy, reprint, custom" value={exclude} onChange={(e) => setExclude(e.target.value)} />
         <div className="mt-4 flex flex-wrap gap-3">
@@ -219,11 +235,14 @@ export default function WatchlistPage() {
           <button className="btn-ghost" onClick={shareWatchlist}>{shared ? '✅ Link copied' : '↗ Share'}</button>
           <button className="btn-ghost" onClick={testAlert}>🔔 Test alert</button>
         </div>
-        <label className="mt-4 flex items-center gap-2 text-sm font-semibold text-zinc-300">
-          <input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} className="h-4 w-4 accent-pink-500" />
-          Auto-scan every 60 seconds while this page is open
-          {lastScan && <span className="text-zinc-500">· last scan {lastScan}</span>}
-        </label>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <button type="button" role="switch" aria-checked={auto} aria-label="Auto-scan every 60 seconds"
+            onClick={() => setAuto(!auto)} className={`switch ${auto ? 'switch-on' : ''}`} />
+          <span className="text-sm font-semibold text-zinc-300">
+            Auto-scan every 60 seconds {auto ? <span className="text-lime-300">· ON</span> : <span className="text-zinc-500">· OFF</span>}
+            {lastScan && <span className="text-zinc-500"> · last scan {lastScan}</span>}
+          </span>
+        </div>
         {syncMsg && <p className="mt-3 text-sm font-semibold text-lime-300">{syncMsg}</p>}
       </section>
 

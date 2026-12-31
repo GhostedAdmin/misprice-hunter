@@ -31,6 +31,7 @@ export default function Home() {
   const [filter, setFilter] = useState<Filter>('all');
   const [sort, setSort] = useState<Sort>('value-desc');
   const [query, setQuery] = useState('');
+  const [maxValue, setMaxValue] = useState(5000);
 
   const fetchDeals = useCallback(async (refresh = false) => {
     const res = await fetch(`/api/scan${refresh ? '?refresh=1' : ''}`);
@@ -57,6 +58,7 @@ export default function Home() {
     if (!data) return [];
     let list = data.deals;
     if (filter !== 'all') list = list.filter((d) => d.category === filter);
+    if (maxValue < 5000) list = list.filter((d) => (d.rawPrice ?? d.gradedPrice ?? Infinity) <= maxValue);
     const q = query.trim().toLowerCase();
     if (q) {
       list = list.filter((d) =>
@@ -76,7 +78,7 @@ export default function Home() {
       );
     else sorted.sort((a, b) => a.title.localeCompare(b.title));
     return sorted;
-  }, [data, filter, sort, query]);
+  }, [data, filter, sort, query, maxValue]);
 
   const totalCount = data?.deals.length ?? 0;
 
@@ -86,11 +88,11 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-white/[0.06]">
         <div className="dotgrid pointer-events-none absolute inset-0" aria-hidden="true" />
         
-        <div className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 text-center">
+        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:py-20 text-center">
           <p className="rise-in eyebrow">
             ✦ Typo arbitrage for card hunters
           </p>
-          <h1 className="rise-in rise-in-1 mt-7 text-5xl sm:text-7xl lg:text-8xl leading-[0.98]">
+          <h1 className="rise-in rise-in-1 mt-6 text-[42px] sm:text-7xl lg:text-8xl leading-[1.02]">
             Sellers can't spell.
             <br />
             <span className="gold-text">You profit.</span>
@@ -122,7 +124,12 @@ export default function Home() {
               How it works
             </a>
           </div>
-          <div className="hairline mx-auto mt-12 max-w-md" aria-hidden="true" />
+          <div className="no-scrollbar mt-7 flex justify-start gap-2 overflow-x-auto px-1 pb-1 sm:justify-center" aria-label="What Misprice Hunter tracks">
+            {['🎯 Misprice alerts','⚡ Auto add to cart','🃏 Cards','🎮 GPUs','👟 Sneakers','🔁 Restocks'].map((x) => (
+              <span key={x} className="pill nav-pill !cursor-default">{x}</span>
+            ))}
+          </div>
+          <div className="hairline mx-auto mt-10 max-w-md" aria-hidden="true" />
           <p className="mt-5 text-xs font-semibold text-zinc-400">
             {!data
               ? 'Loading live market prices…'
@@ -159,33 +166,31 @@ export default function Home() {
         {/* SEARCH — filters tracked cards instantly, searches every card via dropdown */}
         <CardSearch query={query} setQuery={setQuery} />
 
-        {/* FILTERS */}
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
-          <div className="flex rounded-lg border border-zinc-800 overflow-hidden">
+        {/* FILTERS — pills + price slider */}
+        <div className="card-clean mb-5 p-4 sm:p-5">
+          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Category">
             {(['all', 'pokemon', 'sports'] as Filter[]).map((f) => (
-              <button
-                key={f}
-                onClick={() => setFilter(f)}
-                className={`px-4 py-2 text-sm font-semibold capitalize transition-colors ${
-                  filter === f ? 'bg-amber-400 text-black' : 'text-zinc-400 hover:text-white'
-                }`}
-              >
-                {f === 'all' ? 'All' : f === 'pokemon' ? 'Pokémon' : 'Sports'}
+              <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
+                className={`pill nav-pill ${filter === f ? 'pill-active' : ''}`}>
+                {f === 'all' ? '✦ All deals' : f === 'pokemon' ? '⚡ Pokémon' : '🏀 Sports'}
               </button>
             ))}
+            <span className="mx-1 hidden w-px shrink-0 bg-white/10 sm:block" aria-hidden="true" />
+            {([['value-desc','💎 Highest value'],['value-asc','🪙 Lowest value'],['name','A–Z']] as [Sort,string][]).map(([v,label]) => (
+              <button key={v} onClick={() => setSort(v)} aria-pressed={sort === v}
+                className={`pill nav-pill ${sort === v ? 'pill-active' : ''}`}>{label}</button>
+            ))}
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <span className="text-zinc-500">Sort:</span>
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as Sort)}
-              className="rounded-lg border border-zinc-800 bg-[#141417] px-3 py-2 text-sm font-medium text-zinc-200"
-            >
-              <option value="value-desc">Highest value</option>
-              <option value="value-asc">Lowest value</option>
-              <option value="name">A–Z</option>
-            </select>
+          <div className="mt-4 flex items-center gap-3 sm:gap-4">
+            <label htmlFor="max-value" className="shrink-0 text-xs font-extrabold uppercase tracking-wider text-zinc-400">Max value</label>
+            <input id="max-value" type="range" min={25} max={5000} step={25} value={maxValue}
+              onChange={(e) => setMaxValue(Number(e.target.value))} className="mh-range min-w-0 flex-1"
+              aria-valuetext={maxValue >= 5000 ? 'Any price' : `Up to $${maxValue.toLocaleString()}`} />
+            <span className="pill pill-active nav-pill !min-h-[34px] !px-3 !py-1 !text-xs">
+              {maxValue >= 5000 ? 'Any price' : `≤ $${maxValue.toLocaleString()}`}
+            </span>
           </div>
+          <div className="mt-2 flex justify-between text-[11px] font-semibold text-zinc-600"><span>$25</span><span>$1k</span><span>$2.5k</span><span>$5k+</span></div>
         </div>
         {query.trim() && (
           <p className="mb-4 text-sm text-zinc-500">
@@ -207,11 +212,11 @@ export default function Home() {
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="rounded-xl border border-zinc-800 bg-[#141417] h-80 animate-pulse" />
+              <div key={i} className="card-clean h-80 animate-pulse" />
             ))}
           </div>
         ) : deals.length === 0 ? (
-          <div className="rounded-xl border border-zinc-800 bg-[#141417] p-12 text-center text-zinc-500">
+          <div className="card-clean p-12 text-center text-zinc-500">
             {query.trim() ? (
               <>
                 Nothing matches <span className="text-amber-300 font-semibold">“{query.trim()}”</span>.
@@ -238,7 +243,7 @@ export default function Home() {
         <TypoGenerator />
 
         {/* HUNT MANUALLY */}
-        <section className="mt-10 rounded-xl border border-zinc-800 bg-[#141417] p-6">
+        <section className="mt-10 card-clean p-6">
           <h2 className="text-lg font-bold">
             🎯 Hunt manually — <span className="text-amber-400">no API key needed</span>
           </h2>
@@ -253,7 +258,7 @@ export default function Home() {
           </p>
           <a
             href="/word-list"
-            className="mt-4 inline-block rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
+            className="pill mt-4 border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-200 hover:border-amber-400/60 hover:text-amber-300 transition-colors"
           >
             Browse the full typo dictionary →
           </a>
@@ -277,7 +282,7 @@ export default function Home() {
             href="https://www.instagram.com/thebasemintvault"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-400 px-6 py-3 text-sm font-bold text-black hover:bg-amber-300 transition-colors"
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-3 text-sm font-bold text-black shadow-lg shadow-orange-500/25 transition hover:brightness-110"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />

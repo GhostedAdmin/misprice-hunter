@@ -23,7 +23,7 @@ export async function POST(req: Request) {
   const text = `Misprice Hunter watch sync (${clean.length} watches)\n\nWATCHES_JSON:\n${JSON.stringify(clean, null, 2)}`;
 
   const key = process.env.RESEND_API_KEY;
-  if (key) {
+  if (key) { try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -35,9 +35,11 @@ export async function POST(req: Request) {
       }),
     });
     if (res.ok) return NextResponse.json({ ok: true, via: 'resend', count: clean.length });
-  }
+  } catch { /* fall through to FormSubmit */ } }
 
-  const res = await fetch('https://formsubmit.co/ajax/deuceguttah@gmail.com', {
+  let res: Response;
+  try {
+    res = await fetch('https://formsubmit.co/ajax/deuceguttah@gmail.com', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
@@ -51,6 +53,9 @@ export async function POST(req: Request) {
       message: text,
     }),
   });
+  } catch {
+    return NextResponse.json({ ok: false, via: 'formsubmit', count: clean.length, needsActivation: true });
+  }
   const data = await res.json().catch(() => ({}));
   const ok = res.ok && (data.success === 'true' || data.success === true);
   return NextResponse.json({ ok, via: 'formsubmit', count: clean.length, needsActivation: !ok });

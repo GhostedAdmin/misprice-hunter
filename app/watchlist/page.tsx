@@ -136,9 +136,26 @@ export default function WatchlistPage() {
         body: JSON.stringify({ watches: list }),
       });
       const json = await res.json().catch(() => ({}));
-      setSyncMsg(json.ok
-        ? `✅ Synced ${json.count} watch${json.count === 1 ? '' : 'es'} to Dash — chat pings on new hits.`
-        : '⚠️ Sync relay needs one-time activation — check the owner inbox for the confirm email, then sync again.');
+      if (json.ok) {
+        setSyncMsg(`✅ Synced ${json.count} watch${json.count === 1 ? '' : 'es'} to Dash — chat pings on new hits.`);
+        return;
+      }
+      // No server relay: hand off to the mail app, pre-filled to Marcel's
+      // inbox. Dash's scanner reads the latest "Misprice Hunter watch sync"
+      // email and pings in chat on new hits. Quiet syncs (add/remove) never
+      // yank him into Mail — they just prompt for the explicit Sync tap.
+      if (quiet) {
+        setSyncMsg('👆 Tap 📲 Sync to Dash to send your watches for chat pings.');
+        return;
+      }
+      const clean = (Array.isArray(json.watches) ? json.watches : list).map((w: Watch) => ({
+        keyword: w.keyword, maxPrice: w.maxPrice, source: w.source,
+        exclude: w.exclude || '', paused: Boolean(w.paused),
+      }));
+      const subject = `Misprice Hunter watch sync: ${clean.length} watches`;
+      const bodyText = `Misprice Hunter watch sync (${clean.length} watches)\n\nWATCHES_JSON:\n${JSON.stringify(clean, null, 2)}`;
+      window.location.href = `mailto:deuceguttah@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+      setSyncMsg('📧 Mail opened pre-filled — tap Send. Dash picks it up within ~15 min and chat-pings new hits.');
     } catch { setSyncMsg('⚠️ Sync failed — try again.'); }
   };
 

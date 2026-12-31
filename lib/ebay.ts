@@ -84,13 +84,20 @@ function num(v: unknown): number | null {
 
 export async function searchEbay(
   query: string,
-  opts: { limit?: number } = {},
+  opts: { limit?: number; maxPrice?: number; fixedPriceOnly?: boolean } = {},
 ): Promise<EbayListing[]> {
   const q = query.trim();
   if (!q) return [];
-  const limit = Math.min(Math.max(opts.limit ?? 6, 1), 25);
+  const limit = Math.min(Math.max(opts.limit ?? 6, 1), 50);
   const token = await getAppToken();
-  const url = `${BROWSE_URL}?${new URLSearchParams({ q, limit: String(limit) })}`;
+  const params = new URLSearchParams({ q, limit: String(limit), sort: 'newlyListed' });
+  const filters: string[] = [];
+  if (opts.maxPrice && opts.maxPrice > 0) {
+    filters.push(`price:[..${opts.maxPrice}]`, 'priceCurrency:USD');
+  }
+  if (opts.fixedPriceOnly) filters.push('buyingOptions:{FIXED_PRICE}');
+  if (filters.length) params.set('filter', filters.join(','));
+  const url = `${BROWSE_URL}?${params}`;
   const res = await fetch(url, {
     headers: {
       Authorization: `Bearer ${token}`,

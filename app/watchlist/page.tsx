@@ -43,6 +43,8 @@ export default function WatchlistPage() {
   const [lastScan, setLastScan] = useState<string | null>(null);
   const [syncMsg, setSyncMsg] = useState('');
   const [copied, setCopied] = useState('');
+  const [owner, setOwner] = useState(false);
+  const [shared, setShared] = useState(false);
   const seenRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
@@ -51,6 +53,18 @@ export default function WatchlistPage() {
     setWatches(w); setHits(h);
     setProfile(load<Profile>(PKEY, profile));
     seenRef.current = new Set(h.map((x) => x.id));
+    // Owner-only Dash sync: enabled once via ?dash=1 on Marcel's device,
+    // persisted locally. Public visitors' watches stay in their own browser
+    // and are never synced to Marcel or mixed into his chat pings.
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('dash') === '1') {
+        localStorage.setItem('mh-owner-v1', '1');
+        params.delete('dash');
+        window.history.replaceState(null, '', window.location.pathname + (params.toString() ? `?${params}` : ''));
+      }
+      setOwner(localStorage.getItem('mh-owner-v1') === '1');
+    } catch { /* private mode */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -111,7 +125,7 @@ export default function WatchlistPage() {
     saveWatches(next);
     setKeyword(''); setMaxPrice(''); setExclude('');
     scan(next);
-    sync(next, true);
+    if (owner) sync(next, true);
   };
 
   const sync = async (list: Watch[], quiet = false) => {
@@ -124,20 +138,33 @@ export default function WatchlistPage() {
       const json = await res.json().catch(() => ({}));
       setSyncMsg(json.ok
         ? `✅ Synced ${json.count} watch${json.count === 1 ? '' : 'es'} to Dash — chat pings on new hits.`
-        : '⚠️ Sync relay needs one-time activation — check deuceguttah@gmail.com for the FormSubmit confirm email, then sync again.');
+        : '⚠️ Sync relay needs one-time activation — check the owner inbox for the confirm email, then sync again.');
     } catch { setSyncMsg('⚠️ Sync failed — try again.'); }
   };
 
   const testAlert = () => {
     if (typeof Notification !== 'undefined' && Notification.permission === 'default') Notification.requestPermission();
-    notify('🎯 TEST Misprice hit: $49.99', 'Test alert — real hits look like this and open the listing.', '/watchlist');
-    setSyncMsg('🔔 Test alert sent (allow notifications if prompted). Real hits also ping you in chat via Dash.');
+    notify('🎯 TEST alert — Misprice Hunter', 'Test only. Real hits show the listing and open it on tap.', '/watchlist');
+    setSyncMsg('🔔 Test alert sent (allow notifications if prompted).');
   };
 
   const copy = (label: string, value: string) => {
     if (!value) return;
     navigator.clipboard?.writeText(value);
     setCopied(label); setTimeout(() => setCopied(''), 1500);
+  };
+
+  const shareWatchlist = async () => {
+    const url = 'https://misprice-hunter.vercel.app/watchlist';
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: 'Misprice Hunter Watchlist', text: 'Set your price, get pinged when a mispriced listing hits it. Free.', url });
+        return;
+      }
+      throw new Error('no share');
+    } catch {
+      try { await navigator.clipboard.writeText(url); setShared(true); setTimeout(() => setShared(false), 2000); } catch { /* noop */ }
+    }
   };
 
   const saveProfile = (p: Profile) => { setProfile(p); localStorage.setItem(PKEY, JSON.stringify(p)); };
@@ -149,10 +176,10 @@ export default function WatchlistPage() {
         Tell it what you want.<br /><span className="gold-text">It pings you at your price.</span>
       </h1>
       <p className="mt-4 max-w-2xl text-zinc-400 leading-relaxed">
-        Add a keyword + max price. The scanner checks eBay every minute while this page is open,
-        and Dash scans in the background and pings you in chat on new hits. Tap checkout, enter
-        payment, done — your saved eBay/retail account info does the rest. No bots, no queue
-        bypass, no auto-buying: you always pull the trigger.
+        Add a keyword + max price. The scanner checks eBay every minute while this page is open
+        and alerts you in your browser on new hits. Tap checkout, enter payment, done — your
+        saved eBay/retail account info does the rest. No bots, no queue bypass, no auto-buying:
+        you always pull the trigger. Your watches save only in your browser.
       </p>
 
       {/* ADD WATCH */}
@@ -171,7 +198,8 @@ export default function WatchlistPage() {
         <div className="mt-4 flex flex-wrap gap-3">
           <button className="btn-primary" onClick={addWatch}>🎯 Start watching</button>
           <button className="btn-ghost" onClick={() => scan(watches)} disabled={scanning}>{scanning ? 'Scanning…' : '↻ Scan now'}</button>
-          <button className="btn-ghost" onClick={() => sync(watches)}>📲 Sync to Dash (chat pings)</button>
+          {owner && <button className="btn-ghost" onClick={() => sync(watches)}>📲 Sync to Dash (chat pings)</button>}
+          <button className="btn-ghost" onClick={shareWatchlist}>{shared ? '✅ Link copied' : '↗ Share'}</button>
           <button className="btn-ghost" onClick={testAlert}>🔔 Test alert</button>
         </div>
         <label className="mt-4 flex items-center gap-2 text-sm font-semibold text-zinc-300">
@@ -206,7 +234,7 @@ export default function WatchlistPage() {
                 <button className="rounded-full border border-white/20 px-3 py-1 text-xs font-bold" onClick={() => saveWatches(watches.map((x) => x.id === w.id ? { ...x, paused: !x.paused } : x))}>
                   {w.paused ? '▶ Resume' : '⏸ Pause'}
                 </button>
-                <button className="rounded-full border border-red-400/40 px-3 py-1 text-xs font-bold text-red-300" onClick={() => { const n = watches.filter((x) => x.id !== w.id); saveWatches(n); sync(n, true); }}>
+                <button className="rounded-full border border-red-400/40 px-3 py-1 text-xs font-bold text-red-300" onClick={() => { const n = watches.filter((x) => x.id !== w.id); saveWatches(n); if (owner) sync(n, true); }}>
                   ✕ Remove
                 </button>
               </div>
@@ -259,6 +287,30 @@ export default function WatchlistPage() {
               )}
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* FREE vs PRO TEASER */}
+      <section className="mt-10 grid gap-4 sm:grid-cols-2">
+        <div className="rounded-3xl border border-lime-400/40 bg-lime-400/[0.05] p-6">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-lime-300">Free — live now</p>
+          <p className="mt-2 text-3xl font-black">$0</p>
+          <ul className="mt-4 space-y-2 text-sm text-zinc-300">
+            <li>✓ Keyword + max-price watches</li>
+            <li>✓ 60-second scans while this page is open</li>
+            <li>✓ Browser alerts + one-tap checkout links</li>
+          </ul>
+        </div>
+        <div className="relative overflow-hidden rounded-3xl border border-pink-500/40 bg-pink-500/[0.05] p-6">
+          <span className="absolute right-4 top-4 rounded-full bg-gradient-to-r from-violet-600 to-pink-500 px-3 py-1 text-[11px] font-black uppercase tracking-wider text-white">Coming soon</span>
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-pink-300">Hunter Pro</p>
+          <p className="mt-2 text-3xl font-black">Faster. Louder.</p>
+          <ul className="mt-4 space-y-2 text-sm text-zinc-300">
+            <li>⚡ Background scans with the page closed</li>
+            <li>📲 Text / push pings on new hits</li>
+            <li>🎯 More watches at once</li>
+          </ul>
+          <p className="mt-4 text-sm font-semibold text-zinc-400">Not open yet — free hunters get first dibs.</p>
         </div>
       </section>
     </div>

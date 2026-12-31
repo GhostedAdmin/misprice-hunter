@@ -43,23 +43,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://misprice-hunter.vercel.app/',
     siteName: 'Misprice Hunter',
-    title: 'Misprice Hunter — Find Mispriced & Misspelled Card Deals on eBay',
+    title: 'Misprice Hunter — Misprice Alerts & Misspelled Card Deals',
     description:
-      'Misspelled listings get fewer eyeballs — and lower final bids. Compare market prices, then hunt the typo across every marketplace.',
+      'Set your price and get pinged when a mispriced or misspelled listing hits it. Watchlist alerts, market prices, and typo hunting across every marketplace — free.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: "Misprice Hunter — Sellers can't spell. You profit.",
+        alt: "Misprice Hunter — Sellers can't spell. You profit. Set your price, get pinged.",
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Misprice Hunter — Find Mispriced & Misspelled Card Deals on eBay',
+    title: 'Misprice Hunter — Misprice Alerts & Misspelled Card Deals',
     description:
-      'Misspelled listings get fewer eyeballs — and lower final bids. Compare market prices, then hunt the typo across every marketplace.',
+      'Set your price and get pinged when a mispriced or misspelled listing hits it. Watchlist alerts, market prices, and typo hunting across every marketplace — free.',
     images: ['/og-image.png'],
   },
 };

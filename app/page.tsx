@@ -9,6 +9,7 @@ import TypoFinds from '@/components/TypoFinds';
 import TypoGenerator from '@/components/TypoGenerator';
 import HallOfFame from '@/components/HallOfFame';
 import { DailySteal, EndingSoon, EmailAlerts, Watchlist } from '@/components/Retention';
+import WatchlistLanding from '@/components/WatchlistLanding';
 import type { Deal } from '@/lib/deals';
 
 type Filter = 'all' | 'pokemon' | 'sports';
@@ -109,6 +110,12 @@ export default function Home() {
               {refreshing ? 'Scanning…' : '↻ Refresh prices'}
             </button>
             <a
+              href="/watchlist"
+              className="btn-ghost"
+            >
+              🎯 Watchlist alerts — free
+            </a>
+            <a
               href="/how-it-works"
               className="btn-ghost"
             >
@@ -129,6 +136,9 @@ export default function Home() {
           <MoversTicker deals={data.deals} live={!data.demo} />
         )}
       </section>
+
+      {/* WATCHLIST LANDING + FREE/PRO TEASER */}
+      <WatchlistLanding />
 
       {/* CROWNCARDS PARTNER BANNER */}
       <div className="mx-auto max-w-6xl px-4 pt-8">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Inter, Syne } from "next/font/google";
 import "./globals.css";
@@ -25,6 +26,14 @@ export const metadata: Metadata = {
     'mispriced Pokémon cards',
   ],
   manifest: '/manifest.json',
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   alternates: {
     canonical: '/',
   },
@@ -97,8 +106,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <div className="mx-auto max-w-6xl px-4 py-2 sm:py-0 sm:h-16 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="flex items-center gap-2 shrink-0">
               <span className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-violet-600 via-pink-500 to-amber-400 text-white text-lg font-black shadow-[0_8px_24px_rgba(236,72,153,0.45)]">⌖</span>
-                <span className="font-display text-base sm:text-lg tracking-tight">MISPRICE<span className="gold-text">HUNTER</span></span>
+                <Image
+                  src="/logo-mark.png"
+                  alt="Misprice Hunter logo"
+                  width={36}
+                  height={36}
+                  priority
+                  className="h-9 w-9 shrink-0 drop-shadow-[0_4px_14px_rgba(249,115,22,0.45)]"
+                />
+                <span className="font-display text-base sm:text-lg tracking-tight text-white">MISPRICE<span className="text-orange-500">HUNTER</span></span>
               </span>
             </Link>
             <nav className="flex items-center gap-0.5 sm:gap-6">

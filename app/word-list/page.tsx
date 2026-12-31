@@ -57,7 +57,7 @@ export default function WordList() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3 items-center">
-        <div className="no-scrollbar flex gap-2 overflow-x-auto pb-1">
+        <div className="flex flex-wrap gap-2 pb-1">
           {(['all', 'pokemon', 'sports'] as Filter[]).map((f) => (
             <button
               key={f}

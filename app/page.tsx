@@ -124,7 +124,7 @@ export default function Home() {
               How it works
             </a>
           </div>
-          <div className="no-scrollbar mt-7 flex justify-start gap-2 overflow-x-auto px-1 pb-1 sm:justify-center" aria-label="What Misprice Hunter tracks">
+          <div className="mt-7 flex flex-wrap justify-center gap-2 px-1 pb-1" aria-label="What Misprice Hunter tracks">
             {['🎯 Misprice alerts','⚡ Auto add to cart','🃏 Cards','🎮 GPUs','👟 Sneakers','🔁 Restocks'].map((x) => (
               <span key={x} className="pill nav-pill !cursor-default">{x}</span>
             ))}
@@ -168,7 +168,7 @@ export default function Home() {
 
         {/* FILTERS — pills + price slider */}
         <div className="card-clean mb-5 p-4 sm:p-5">
-          <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Category">
+          <div className="flex flex-wrap gap-2 pb-1" role="tablist" aria-label="Category">
             {(['all', 'pokemon', 'sports'] as Filter[]).map((f) => (
               <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
                 className={`pill nav-pill ${filter === f ? 'pill-active' : ''}`}>

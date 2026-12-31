@@ -170,7 +170,7 @@ export default function LocalDealsPage() {
               placeholder="$100"
               className={inputCls}
             />
-            <span className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto pb-1">
+            <span className="mt-2 flex flex-wrap gap-1.5 pb-1">
               {[50,100,250,500].map((p) => (
                 <button key={p} type="button" onClick={() => setMaxPrice(String(p))}
                   className={`pill nav-pill !min-h-[32px] !px-3 !py-1 !text-xs ${maxPrice === String(p) ? 'pill-active' : ''}`}>${p}</button>

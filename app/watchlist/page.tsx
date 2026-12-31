@@ -200,7 +200,7 @@ export default function WatchlistPage() {
       </p>
 
       {/* ADD WATCH */}
-      <section className="panel mt-10 rounded-3xl p-6">
+      <section className="panel mt-10 rounded-3xl p-4 sm:p-6">
         <h2 className="text-xl font-extrabold">➕ Add a watch</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-[2fr_1fr]">
           <input className={inputCls} placeholder="What are you looking for? e.g. Charizard Base Set PSA 10" value={keyword} onChange={(e) => setKeyword(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && addWatch()} />
@@ -215,13 +215,13 @@ export default function WatchlistPage() {
             {Number(maxPrice) > 0 ? `≤ $${Number(maxPrice).toLocaleString()}` : 'Slide me'}
           </span>
         </div>
-        <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" aria-label="Quick max prices">
+        <div className="mt-3 flex flex-wrap gap-2 pb-1" aria-label="Quick max prices">
           {[25,50,100,250,500,1000].map((p) => (
             <button key={p} type="button" onClick={() => setMaxPrice(String(p))}
               className={`pill nav-pill !min-h-[36px] ${Number(maxPrice) === p ? 'pill-active' : ''}`}>${p}</button>
           ))}
         </div>
-        <div className="no-scrollbar mt-2 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Source">
+        <div className="mt-2 flex flex-wrap gap-2 pb-1" role="tablist" aria-label="Source">
           {([['both','🎯 eBay + Retail'],['ebay','🛒 eBay only'],['retail','🏬 Retail only']] as [WatchSource,string][]).map(([v,label]) => (
             <button key={v} type="button" role="tab" aria-selected={source === v} onClick={() => setSource(v)}
               className={`pill nav-pill ${source === v ? 'pill-active' : ''}`}>{label}</button>
@@ -305,7 +305,7 @@ export default function WatchlistPage() {
       </section>
 
       {/* CHECKOUT PROFILE */}
-      <section className="panel mt-10 rounded-3xl p-6">
+      <section className="panel mt-10 rounded-3xl p-4 sm:p-6">
         <h2 className="text-xl font-extrabold">⚡ Checkout-ready profile</h2>
         <p className="mt-2 max-w-2xl text-sm text-zinc-400 leading-relaxed">
           Saved only in this browser — never sent anywhere. eBay/Walmart/Target keep your address

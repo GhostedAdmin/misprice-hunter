@@ -35,8 +35,12 @@ export async function GET(req: NextRequest) {
   }
   try {
     const listings = await searchEbay(q, { limit: 50, maxPrice: max, fixedPriceOnly: true });
+    // Relevance guard: eBay search is loose — require the keyword's first
+    // significant word in the title so pings are real matches, not junk.
+    const keyWord = q.toLowerCase().split(/[^a-z0-9]+/).filter((t) => t.length > 2)[0] || '';
     const hits = listings
       .filter((l) => l.price !== null && l.price <= max)
+      .filter((l) => !keyWord || l.title.toLowerCase().replace(/[^a-z0-9]/g, '').includes(keyWord))
       .filter((l) => !exclude.some((x) => l.title.toLowerCase().includes(x)))
       .sort((a, b) => (a.price ?? 0) - (b.price ?? 0))
       .slice(0, 20)
